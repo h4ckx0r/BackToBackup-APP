@@ -10,32 +10,22 @@ import { RequestBuilder } from '../../request-builder';
 
 import { DeviceDto } from '../../models/device-dto';
 
-export interface DeviceControllerGetMyDevices$Params {}
+export interface DeviceControllerGetMyDevices$Params {
+}
 
-export function deviceControllerGetMyDevices(
-  http: HttpClient,
-  rootUrl: string,
-  params?: DeviceControllerGetMyDevices$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<Array<DeviceDto>>> {
-  const rb = new RequestBuilder(
-    rootUrl,
-    deviceControllerGetMyDevices.PATH,
-    'get',
-  );
+export function deviceControllerGetMyDevices(http: HttpClient, rootUrl: string, params?: DeviceControllerGetMyDevices$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<DeviceDto>>> {
+  const rb = new RequestBuilder(rootUrl, deviceControllerGetMyDevices.PATH, 'get');
   if (params) {
   }
 
-  return http
-    .request(
-      rb.build({ responseType: 'json', accept: 'application/json', context }),
-    )
-    .pipe(
-      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<Array<DeviceDto>>;
-      }),
-    );
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
+    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+    map((r: HttpResponse<any>) => {
+      return r as StrictHttpResponse<Array<DeviceDto>>;
+    })
+  );
 }
 
 deviceControllerGetMyDevices.PATH = '/api/device/getMyDevices';

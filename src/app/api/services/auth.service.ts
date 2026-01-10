@@ -38,10 +38,7 @@ export class AuthService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  authControllerLogin$Response(
-    params: AuthControllerLogin$Params,
-    context?: HttpContext,
-  ): Observable<StrictHttpResponse<UserDto>> {
+  authControllerLogin$Response(params: AuthControllerLogin$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
     return authControllerLogin(this.http, this.rootUrl, params, context);
   }
 
@@ -51,12 +48,9 @@ export class AuthService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  authControllerLogin(
-    params: AuthControllerLogin$Params,
-    context?: HttpContext,
-  ): Observable<UserDto> {
+  authControllerLogin(params: AuthControllerLogin$Params, context?: HttpContext): Observable<UserDto> {
     return this.authControllerLogin$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserDto>): UserDto => r.body),
+      map((r: StrictHttpResponse<UserDto>): UserDto => r.body)
     );
   }
 
@@ -69,10 +63,7 @@ export class AuthService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  authControllerRegister$Response(
-    params: AuthControllerRegister$Params,
-    context?: HttpContext,
-  ): Observable<StrictHttpResponse<UserDto>> {
+  authControllerRegister$Response(params: AuthControllerRegister$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
     return authControllerRegister(this.http, this.rootUrl, params, context);
   }
 
@@ -82,12 +73,9 @@ export class AuthService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  authControllerRegister(
-    params: AuthControllerRegister$Params,
-    context?: HttpContext,
-  ): Observable<UserDto> {
+  authControllerRegister(params: AuthControllerRegister$Params, context?: HttpContext): Observable<UserDto> {
     return this.authControllerRegister$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserDto>): UserDto => r.body),
+      map((r: StrictHttpResponse<UserDto>): UserDto => r.body)
     );
   }
 
@@ -100,10 +88,7 @@ export class AuthService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  authControllerRefreshToken$Response(
-    params?: AuthControllerRefreshToken$Params,
-    context?: HttpContext,
-  ): Observable<StrictHttpResponse<void>> {
+  authControllerRefreshToken$Response(params?: AuthControllerRefreshToken$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
     return authControllerRefreshToken(this.http, this.rootUrl, params, context);
   }
 
@@ -113,12 +98,9 @@ export class AuthService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  authControllerRefreshToken(
-    params?: AuthControllerRefreshToken$Params,
-    context?: HttpContext,
-  ): Observable<void> {
+  authControllerRefreshToken(params?: AuthControllerRefreshToken$Params, context?: HttpContext): Observable<void> {
     return this.authControllerRefreshToken$Response(params, context).pipe(
-      map((r: StrictHttpResponse<void>): void => r.body),
+      map((r: StrictHttpResponse<void>): void => r.body)
     );
   }
 
@@ -131,10 +113,7 @@ export class AuthService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  authControllerLogout$Response(
-    params?: AuthControllerLogout$Params,
-    context?: HttpContext,
-  ): Observable<StrictHttpResponse<void>> {
+  authControllerLogout$Response(params?: AuthControllerLogout$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
     return authControllerLogout(this.http, this.rootUrl, params, context);
   }
 
@@ -144,12 +123,9 @@ export class AuthService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  authControllerLogout(
-    params?: AuthControllerLogout$Params,
-    context?: HttpContext,
-  ): Observable<void> {
+  authControllerLogout(params?: AuthControllerLogout$Params, context?: HttpContext): Observable<void> {
     return this.authControllerLogout$Response(params, context).pipe(
-      map((r: StrictHttpResponse<void>): void => r.body),
+      map((r: StrictHttpResponse<void>): void => r.body)
     );
   }
 
@@ -162,10 +138,7 @@ export class AuthService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  authControllerGetMe$Response(
-    params?: AuthControllerGetMe$Params,
-    context?: HttpContext,
-  ): Observable<StrictHttpResponse<UserDto>> {
+  authControllerGetMe$Response(params?: AuthControllerGetMe$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
     return authControllerGetMe(this.http, this.rootUrl, params, context);
   }
 
@@ -175,12 +148,10 @@ export class AuthService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  authControllerGetMe(
-    params?: AuthControllerGetMe$Params,
-    context?: HttpContext,
-  ): Observable<UserDto> {
+  authControllerGetMe(params?: AuthControllerGetMe$Params, context?: HttpContext): Observable<UserDto> {
     return this.authControllerGetMe$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserDto>): UserDto => r.body),
+      map((r: StrictHttpResponse<UserDto>): UserDto => r.body)
     );
   }
+
 }

@@ -16,33 +16,22 @@ export interface AdminControllerGetAllUsers$Params {
   order: 'ASC' | 'DESC';
 }
 
-export function adminControllerGetAllUsers(
-  http: HttpClient,
-  rootUrl: string,
-  params: AdminControllerGetAllUsers$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<UserPageResponseDto>> {
-  const rb = new RequestBuilder(
-    rootUrl,
-    adminControllerGetAllUsers.PATH,
-    'get',
-  );
+export function adminControllerGetAllUsers(http: HttpClient, rootUrl: string, params: AdminControllerGetAllUsers$Params, context?: HttpContext): Observable<StrictHttpResponse<UserPageResponseDto>> {
+  const rb = new RequestBuilder(rootUrl, adminControllerGetAllUsers.PATH, 'get');
   if (params) {
     rb.query('pageNumber', params.pageNumber, {});
     rb.query('pageSize', params.pageSize, {});
     rb.query('order', params.order, {});
   }
 
-  return http
-    .request(
-      rb.build({ responseType: 'json', accept: 'application/json', context }),
-    )
-    .pipe(
-      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<UserPageResponseDto>;
-      }),
-    );
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
+    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+    map((r: HttpResponse<any>) => {
+      return r as StrictHttpResponse<UserPageResponseDto>;
+    })
+  );
 }
 
 adminControllerGetAllUsers.PATH = '/api/admin/users';

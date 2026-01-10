@@ -4,14 +4,15 @@
 
 import { RoleDto } from '../models/role-dto';
 export interface UserWithRolesDto {
+
   /**
    * Permisos efectivos del usuario
    */
   effectivePermissions: {
-    adminUsers?: Array<string>;
-    adminSystem?: Array<string>;
-    adminRoles?: Array<string>;
-  };
+'adminUsers'?: Array<string>;
+'adminSystem'?: Array<string>;
+'adminRoles'?: Array<string>;
+};
 
   /**
    * Email del usuario

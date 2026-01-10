@@ -11,32 +11,23 @@ import { RequestBuilder } from '../../request-builder';
 import { NewDeviceDto } from '../../models/new-device-dto';
 
 export interface DeviceControllerAddNewDevice$Params {
-  body: NewDeviceDto;
+      body: NewDeviceDto
 }
 
-export function deviceControllerAddNewDevice(
-  http: HttpClient,
-  rootUrl: string,
-  params: DeviceControllerAddNewDevice$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<string>> {
-  const rb = new RequestBuilder(
-    rootUrl,
-    deviceControllerAddNewDevice.PATH,
-    'post',
-  );
+export function deviceControllerAddNewDevice(http: HttpClient, rootUrl: string, params: DeviceControllerAddNewDevice$Params, context?: HttpContext): Observable<StrictHttpResponse<string>> {
+  const rb = new RequestBuilder(rootUrl, deviceControllerAddNewDevice.PATH, 'post');
   if (params) {
     rb.body(params.body, 'application/json');
   }
 
-  return http
-    .request(rb.build({ responseType: 'text', accept: 'text/plain', context }))
-    .pipe(
-      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<string>;
-      }),
-    );
+  return http.request(
+    rb.build({ responseType: 'text', accept: 'text/plain', context })
+  ).pipe(
+    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+    map((r: HttpResponse<any>) => {
+      return r as StrictHttpResponse<string>;
+    })
+  );
 }
 
 deviceControllerAddNewDevice.PATH = '/api/device/addNewDevice';

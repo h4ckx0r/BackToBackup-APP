@@ -12,34 +12,23 @@ import { NewRoleDto } from '../../models/new-role-dto';
 import { RoleDto } from '../../models/role-dto';
 
 export interface AdminControllerCreateRole$Params {
-  body: NewRoleDto;
+      body: NewRoleDto
 }
 
-export function adminControllerCreateRole(
-  http: HttpClient,
-  rootUrl: string,
-  params: AdminControllerCreateRole$Params,
-  context?: HttpContext,
-): Observable<StrictHttpResponse<RoleDto>> {
-  const rb = new RequestBuilder(
-    rootUrl,
-    adminControllerCreateRole.PATH,
-    'post',
-  );
+export function adminControllerCreateRole(http: HttpClient, rootUrl: string, params: AdminControllerCreateRole$Params, context?: HttpContext): Observable<StrictHttpResponse<RoleDto>> {
+  const rb = new RequestBuilder(rootUrl, adminControllerCreateRole.PATH, 'post');
   if (params) {
     rb.body(params.body, 'application/json');
   }
 
-  return http
-    .request(
-      rb.build({ responseType: 'json', accept: 'application/json', context }),
-    )
-    .pipe(
-      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-      map((r: HttpResponse<any>) => {
-        return r as StrictHttpResponse<RoleDto>;
-      }),
-    );
+  return http.request(
+    rb.build({ responseType: 'json', accept: 'application/json', context })
+  ).pipe(
+    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+    map((r: HttpResponse<any>) => {
+      return r as StrictHttpResponse<RoleDto>;
+    })
+  );
 }
 
 adminControllerCreateRole.PATH = '/api/admin/roles';
