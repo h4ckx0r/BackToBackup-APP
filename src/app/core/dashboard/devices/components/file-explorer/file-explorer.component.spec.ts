@@ -8,9 +8,8 @@ describe('FileExplorerComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FileExplorerComponent]
-    })
-    .compileComponents();
+      imports: [FileExplorerComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(FileExplorerComponent);
     component = fixture.componentInstance;

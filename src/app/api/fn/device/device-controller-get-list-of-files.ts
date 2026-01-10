@@ -15,21 +15,32 @@ export interface DeviceControllerGetListOfFiles$Params {
   deviceId: any;
 }
 
-export function deviceControllerGetListOfFiles(http: HttpClient, rootUrl: string, params: DeviceControllerGetListOfFiles$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<FileDto>>> {
-  const rb = new RequestBuilder(rootUrl, deviceControllerGetListOfFiles.PATH, 'get');
+export function deviceControllerGetListOfFiles(
+  http: HttpClient,
+  rootUrl: string,
+  params: DeviceControllerGetListOfFiles$Params,
+  context?: HttpContext,
+): Observable<StrictHttpResponse<Array<FileDto>>> {
+  const rb = new RequestBuilder(
+    rootUrl,
+    deviceControllerGetListOfFiles.PATH,
+    'get',
+  );
   if (params) {
     rb.query('path', params.path, {});
     rb.query('deviceId', params.deviceId, {});
   }
 
-  return http.request(
-    rb.build({ responseType: 'json', accept: 'application/json', context })
-  ).pipe(
-    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-    map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<Array<FileDto>>;
-    })
-  );
+  return http
+    .request(
+      rb.build({ responseType: 'json', accept: 'application/json', context }),
+    )
+    .pipe(
+      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<Array<FileDto>>;
+      }),
+    );
 }
 
 deviceControllerGetListOfFiles.PATH = '/api/device/getListOfFiles';

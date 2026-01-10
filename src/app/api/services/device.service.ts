@@ -39,8 +39,16 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerGetMyDevices$Response(params?: DeviceControllerGetMyDevices$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<DeviceDto>>> {
-    return deviceControllerGetMyDevices(this.http, this.rootUrl, params, context);
+  deviceControllerGetMyDevices$Response(
+    params?: DeviceControllerGetMyDevices$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<Array<DeviceDto>>> {
+    return deviceControllerGetMyDevices(
+      this.http,
+      this.rootUrl,
+      params,
+      context,
+    );
   }
 
   /**
@@ -49,9 +57,14 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerGetMyDevices(params?: DeviceControllerGetMyDevices$Params, context?: HttpContext): Observable<Array<DeviceDto>> {
+  deviceControllerGetMyDevices(
+    params?: DeviceControllerGetMyDevices$Params,
+    context?: HttpContext,
+  ): Observable<Array<DeviceDto>> {
     return this.deviceControllerGetMyDevices$Response(params, context).pipe(
-      map((r: StrictHttpResponse<Array<DeviceDto>>): Array<DeviceDto> => r.body)
+      map(
+        (r: StrictHttpResponse<Array<DeviceDto>>): Array<DeviceDto> => r.body,
+      ),
     );
   }
 
@@ -64,8 +77,16 @@ export class DeviceService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  deviceControllerAddNewDevice$Response(params: DeviceControllerAddNewDevice$Params, context?: HttpContext): Observable<StrictHttpResponse<string>> {
-    return deviceControllerAddNewDevice(this.http, this.rootUrl, params, context);
+  deviceControllerAddNewDevice$Response(
+    params: DeviceControllerAddNewDevice$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<string>> {
+    return deviceControllerAddNewDevice(
+      this.http,
+      this.rootUrl,
+      params,
+      context,
+    );
   }
 
   /**
@@ -74,14 +95,18 @@ export class DeviceService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  deviceControllerAddNewDevice(params: DeviceControllerAddNewDevice$Params, context?: HttpContext): Observable<string> {
+  deviceControllerAddNewDevice(
+    params: DeviceControllerAddNewDevice$Params,
+    context?: HttpContext,
+  ): Observable<string> {
     return this.deviceControllerAddNewDevice$Response(params, context).pipe(
-      map((r: StrictHttpResponse<string>): string => r.body)
+      map((r: StrictHttpResponse<string>): string => r.body),
     );
   }
 
   /** Path part for operation `deviceControllerRegisterDevice()` */
-  static readonly DeviceControllerRegisterDevicePath = '/api/device/registerDevice';
+  static readonly DeviceControllerRegisterDevicePath =
+    '/api/device/registerDevice';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
@@ -89,8 +114,16 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerRegisterDevice$Response(params?: DeviceControllerRegisterDevice$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
-    return deviceControllerRegisterDevice(this.http, this.rootUrl, params, context);
+  deviceControllerRegisterDevice$Response(
+    params?: DeviceControllerRegisterDevice$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<void>> {
+    return deviceControllerRegisterDevice(
+      this.http,
+      this.rootUrl,
+      params,
+      context,
+    );
   }
 
   /**
@@ -99,14 +132,18 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerRegisterDevice(params?: DeviceControllerRegisterDevice$Params, context?: HttpContext): Observable<void> {
+  deviceControllerRegisterDevice(
+    params?: DeviceControllerRegisterDevice$Params,
+    context?: HttpContext,
+  ): Observable<void> {
     return this.deviceControllerRegisterDevice$Response(params, context).pipe(
-      map((r: StrictHttpResponse<void>): void => r.body)
+      map((r: StrictHttpResponse<void>): void => r.body),
     );
   }
 
   /** Path part for operation `deviceControllerRefreshDevice()` */
-  static readonly DeviceControllerRefreshDevicePath = '/api/device/refreshDevice';
+  static readonly DeviceControllerRefreshDevicePath =
+    '/api/device/refreshDevice';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
@@ -114,8 +151,16 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerRefreshDevice$Response(params?: DeviceControllerRefreshDevice$Params, context?: HttpContext): Observable<StrictHttpResponse<void>> {
-    return deviceControllerRefreshDevice(this.http, this.rootUrl, params, context);
+  deviceControllerRefreshDevice$Response(
+    params?: DeviceControllerRefreshDevice$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<void>> {
+    return deviceControllerRefreshDevice(
+      this.http,
+      this.rootUrl,
+      params,
+      context,
+    );
   }
 
   /**
@@ -124,14 +169,18 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerRefreshDevice(params?: DeviceControllerRefreshDevice$Params, context?: HttpContext): Observable<void> {
+  deviceControllerRefreshDevice(
+    params?: DeviceControllerRefreshDevice$Params,
+    context?: HttpContext,
+  ): Observable<void> {
     return this.deviceControllerRefreshDevice$Response(params, context).pipe(
-      map((r: StrictHttpResponse<void>): void => r.body)
+      map((r: StrictHttpResponse<void>): void => r.body),
     );
   }
 
   /** Path part for operation `deviceControllerGetListOfFiles()` */
-  static readonly DeviceControllerGetListOfFilesPath = '/api/device/getListOfFiles';
+  static readonly DeviceControllerGetListOfFilesPath =
+    '/api/device/getListOfFiles';
 
   /**
    * This method provides access to the full `HttpResponse`, allowing access to response headers.
@@ -139,8 +188,16 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerGetListOfFiles$Response(params: DeviceControllerGetListOfFiles$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<FileDto>>> {
-    return deviceControllerGetListOfFiles(this.http, this.rootUrl, params, context);
+  deviceControllerGetListOfFiles$Response(
+    params: DeviceControllerGetListOfFiles$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<Array<FileDto>>> {
+    return deviceControllerGetListOfFiles(
+      this.http,
+      this.rootUrl,
+      params,
+      context,
+    );
   }
 
   /**
@@ -149,10 +206,12 @@ export class DeviceService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  deviceControllerGetListOfFiles(params: DeviceControllerGetListOfFiles$Params, context?: HttpContext): Observable<Array<FileDto>> {
+  deviceControllerGetListOfFiles(
+    params: DeviceControllerGetListOfFiles$Params,
+    context?: HttpContext,
+  ): Observable<Array<FileDto>> {
     return this.deviceControllerGetListOfFiles$Response(params, context).pipe(
-      map((r: StrictHttpResponse<Array<FileDto>>): Array<FileDto> => r.body)
+      map((r: StrictHttpResponse<Array<FileDto>>): Array<FileDto> => r.body),
     );
   }
-
 }

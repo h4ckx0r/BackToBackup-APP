@@ -8,9 +8,8 @@ describe('AdminRolesPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [AdminRolesPageComponent]
-    })
-    .compileComponents();
+      imports: [AdminRolesPageComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(AdminRolesPageComponent);
     component = fixture.componentInstance;

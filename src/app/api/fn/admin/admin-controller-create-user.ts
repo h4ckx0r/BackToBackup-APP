@@ -12,23 +12,34 @@ import { CreateUserWithRolesDto } from '../../models/create-user-with-roles-dto'
 import { UserDto } from '../../models/user-dto';
 
 export interface AdminControllerCreateUser$Params {
-      body: CreateUserWithRolesDto
+  body: CreateUserWithRolesDto;
 }
 
-export function adminControllerCreateUser(http: HttpClient, rootUrl: string, params: AdminControllerCreateUser$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
-  const rb = new RequestBuilder(rootUrl, adminControllerCreateUser.PATH, 'post');
+export function adminControllerCreateUser(
+  http: HttpClient,
+  rootUrl: string,
+  params: AdminControllerCreateUser$Params,
+  context?: HttpContext,
+): Observable<StrictHttpResponse<UserDto>> {
+  const rb = new RequestBuilder(
+    rootUrl,
+    adminControllerCreateUser.PATH,
+    'post',
+  );
   if (params) {
     rb.body(params.body, 'application/json');
   }
 
-  return http.request(
-    rb.build({ responseType: 'json', accept: 'application/json', context })
-  ).pipe(
-    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-    map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<UserDto>;
-    })
-  );
+  return http
+    .request(
+      rb.build({ responseType: 'json', accept: 'application/json', context }),
+    )
+    .pipe(
+      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<UserDto>;
+      }),
+    );
 }
 
 adminControllerCreateUser.PATH = '/api/admin/users';

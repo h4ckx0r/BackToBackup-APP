@@ -10,11 +10,27 @@ import { MyDevicesPageComponent } from './core/dashboard/devices/my-devices-page
 export const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'login', component: LoginPageComponent, canActivate: [authGuard] },
-  { path: 'register', component: RegisterPageComponent, canActivate: [authGuard] },
+  {
+    path: 'register',
+    component: RegisterPageComponent,
+    canActivate: [authGuard],
+  },
   { path: 'home', component: HomePageComponent, canActivate: [authGuard] },
 
-  { path: 'devices/my-devices', component: MyDevicesPageComponent, canActivate: [authGuard] },
+  {
+    path: 'devices/my-devices',
+    component: MyDevicesPageComponent,
+    canActivate: [authGuard],
+  },
 
-  { path: 'admin/users', component: AdminUsersPageComponent, canActivate: [authGuard] },
-  { path: 'admin/roles', component: AdminRolesPageComponent, canActivate: [authGuard] }
+  {
+    path: 'admin/users',
+    component: AdminUsersPageComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'admin/roles',
+    component: AdminRolesPageComponent,
+    canActivate: [authGuard],
+  },
 ];

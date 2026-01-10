@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
-import { AvatarModule } from 'primeng/avatar';
-import { provideIcons } from '@ng-icons/core';
+import {Component, inject, OnInit} from '@angular/core';
+import {AvatarModule} from 'primeng/avatar';
+import {provideIcons} from '@ng-icons/core';
 import {
   bootstrapChevronDown,
   bootstrapPersonFill,
@@ -10,14 +10,14 @@ import {
   bootstrapGearWideConnected,
   bootstrapPcDisplay,
 } from '@ng-icons/bootstrap-icons';
-import { NgIcon } from '@ng-icons/core';
-import { MenuItem } from 'primeng/api';
-import { BadgeModule } from 'primeng/badge';
-import { MenubarModule } from 'primeng/menubar';
-import { RouterLink } from '@angular/router';
-import { MenuModule } from 'primeng/menu';
-import { AuthSessionService } from '../../core/auth/auth-session.service';
-import { ButtonModule } from 'primeng/button';
+import {NgIcon} from '@ng-icons/core';
+import {MenuItem} from 'primeng/api';
+import {BadgeModule} from 'primeng/badge';
+import {MenubarModule} from 'primeng/menubar';
+import {RouterLink} from '@angular/router';
+import {MenuModule} from 'primeng/menu';
+import {AuthSessionService} from '../../core/auth/auth-session.service';
+import {ButtonModule} from 'primeng/button';
 
 @Component({
   selector: 'app-navbar',
@@ -44,7 +44,7 @@ import { ButtonModule } from 'primeng/button';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   private readonly authSessionService = inject(AuthSessionService);
   items: MenuItem[] = [
     {
@@ -100,7 +100,7 @@ export class NavbarComponent {
 
   getAdminMenu() {
     let adminMenu = this.items.filter(
-      (item) => item.label === 'Administración'
+      (item) => item.label === 'Administración',
     )[0];
 
     if (adminMenu) return adminMenu.items;
@@ -111,8 +111,7 @@ export class NavbarComponent {
       items: [],
     });
 
-    return this.items.filter(
-      (item) => item.label === 'Administración'
-    )[0].items;
+    return this.items.filter((item) => item.label === 'Administración')[0]
+      .items;
   }
 }

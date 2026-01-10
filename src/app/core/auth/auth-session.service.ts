@@ -16,11 +16,12 @@ import { AuthControllerRegister$Params } from '../../api/fn/auth/auth-controller
  */
 @Injectable({ providedIn: 'root' })
 export class AuthSessionService {
-  isAuth: boolean | null = sessionStorage.getItem('isAuth') === 'true' ? true : null;
+  isAuth: boolean | null =
+    sessionStorage.getItem('isAuth') === 'true' ? true : null;
 
   constructor(
-    private apiAuth: AuthService,   // endpoints /login y /refresh
-    private router: Router
+    private apiAuth: AuthService, // endpoints /login y /refresh
+    private router: Router,
   ) {}
 
   /** Comprueba/renueva la sesión al iniciar la app */
@@ -33,7 +34,7 @@ export class AuthSessionService {
       catchError(() => {
         this.markAsNotAuthenticated();
         return of(false);
-      })
+      }),
     );
   }
 
@@ -42,7 +43,7 @@ export class AuthSessionService {
     return this.apiAuth.authControllerLogin(credentials).pipe(
       map((res) => res as UserDto),
       tap((res) => sessionStorage.setItem('user', JSON.stringify(res))),
-      tap(() => this.markAsAuthenticated())
+      tap(() => this.markAsAuthenticated()),
     );
   }
 
@@ -50,7 +51,7 @@ export class AuthSessionService {
     return this.apiAuth.authControllerRegister(credentials).pipe(
       map((res) => res as UserDto),
       tap((res) => sessionStorage.setItem('user', JSON.stringify(res))),
-      tap(() => this.markAsAuthenticated())
+      tap(() => this.markAsAuthenticated()),
     );
   }
 
@@ -84,7 +85,7 @@ export class AuthSessionService {
     return this.apiAuth.authControllerGetMe().pipe(
       map((res) => res as UserDto),
       tap((res) => sessionStorage.setItem('user', JSON.stringify(res))),
-      tap(() => this.markAsAuthenticated())
+      tap(() => this.markAsAuthenticated()),
     );
   }
 
@@ -93,7 +94,7 @@ export class AuthSessionService {
       return of(this.getLocalUserData());
     } else {
       return this.getRemoteUserData().pipe(
-        tap(() => this.markAsAuthenticated())
+        tap(() => this.markAsAuthenticated()),
       );
     }
   }

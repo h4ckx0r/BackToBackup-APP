@@ -1,16 +1,31 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import { NavbarComponent } from '../../../../shared/navbar/navbar.component';
 import { NgIcon } from '@ng-icons/core';
 import { TableLazyLoadEvent, TableModule } from 'primeng/table';
 import { provideIcons } from '@ng-icons/core';
-import { bootstrapPersonFillDash, bootstrapTrashFill, bootstrapXCircle, bootstrapXLg, bootstrapPeopleFill, bootstrapExclamationTriangle, bootstrapPeople, bootstrapPersonLinesFill } from '@ng-icons/bootstrap-icons';
+import {
+  bootstrapPersonFillDash,
+  bootstrapTrashFill,
+  bootstrapXCircle,
+  bootstrapXLg,
+  bootstrapPeopleFill,
+  bootstrapExclamationTriangle,
+  bootstrapPeople,
+  bootstrapPersonLinesFill,
+} from '@ng-icons/bootstrap-icons';
 import { RoleDto, UserDto } from '../../../../api/models';
 import { ButtonModule } from 'primeng/button';
 import { AdminDashboardService } from '../admin-dashboard.service';
 import { TagModule } from 'primeng/tag';
 import { DialogModule } from 'primeng/dialog';
 import { InputText } from 'primeng/inputtext';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  FormControl,
+  FormGroup,
+  FormsModule,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
 import { MultiSelectModule } from 'primeng/multiselect';
 import { ConfirmPopupModule } from 'primeng/confirmpopup';
 import { ConfirmationService } from 'primeng/api';
@@ -18,12 +33,36 @@ import { AuthSessionService } from '../../../auth/auth-session.service';
 
 @Component({
   selector: 'app-admin-roles-page',
-  imports: [NavbarComponent, NgIcon, TableModule, ButtonModule, TagModule, DialogModule, InputText, FormsModule, MultiSelectModule, ConfirmPopupModule, ReactiveFormsModule],
-  providers: [provideIcons({bootstrapPersonFillDash, bootstrapTrashFill, bootstrapXCircle, bootstrapXLg, bootstrapPeopleFill, bootstrapExclamationTriangle, bootstrapPeople, bootstrapPersonLinesFill}), ConfirmationService],
+  imports: [
+    NavbarComponent,
+    NgIcon,
+    TableModule,
+    ButtonModule,
+    TagModule,
+    DialogModule,
+    InputText,
+    FormsModule,
+    MultiSelectModule,
+    ConfirmPopupModule,
+    ReactiveFormsModule,
+  ],
+  providers: [
+    provideIcons({
+      bootstrapPersonFillDash,
+      bootstrapTrashFill,
+      bootstrapXCircle,
+      bootstrapXLg,
+      bootstrapPeopleFill,
+      bootstrapExclamationTriangle,
+      bootstrapPeople,
+      bootstrapPersonLinesFill,
+    }),
+    ConfirmationService,
+  ],
   templateUrl: './admin-roles-page.component.html',
-  styleUrl: './admin-roles-page.component.css'
+  styleUrl: './admin-roles-page.component.css',
 })
-export class AdminRolesPageComponent {
+export class AdminRolesPageComponent implements OnInit{
   totalElements: number = 0;
   rolesList: RoleDto[] = [];
   selectedRole: RoleDto[] = [];
@@ -33,35 +72,42 @@ export class AdminRolesPageComponent {
   modalEditVisible: boolean = false;
   tiposPermisos: string[] = ['read', 'write', 'delete'];
 
-
   roleForm: FormGroup = new FormGroup({
     name: new FormControl('', [Validators.required]),
     adminUsers: new FormControl([]),
     adminRoles: new FormControl([]),
-    adminSystem: new FormControl([])
+    adminSystem: new FormControl([]),
   });
 
-  constructor(private adminDashboardService: AdminDashboardService, private confirmationService: ConfirmationService, private authSessionService: AuthSessionService) { }
+  constructor(
+    private readonly adminDashboardService: AdminDashboardService,
+    private readonly confirmationService: ConfirmationService,
+    private readonly authSessionService: AuthSessionService,
+  ) {}
 
   ngOnInit(): void {
     this.authSessionService.getUserData().subscribe((user: UserDto | null) => {
-      this.puedoModificar = user?.effectivePermissions?.adminRoles?.includes('write') || false;
+      this.puedoModificar =
+        user?.effectivePermissions?.adminRoles?.includes('write') || false;
     });
     this.authSessionService.getUserData().subscribe((user: UserDto | null) => {
-      this.puedoEliminar = user?.effectivePermissions?.adminRoles?.includes('delete') || false;
+      this.puedoEliminar =
+        user?.effectivePermissions?.adminRoles?.includes('delete') || false;
     });
-    this.adminDashboardService.getAllRoles().subscribe((response: RoleDto[]) => {
-      this.rolesList = response;
-    });
+    this.adminDashboardService
+      .getAllRoles()
+      .subscribe((response: RoleDto[]) => {
+        this.rolesList = response;
+      });
   }
 
-
-
   onLazyLoad(event: TableLazyLoadEvent) {
-    this.adminDashboardService.getAllRoles().subscribe((response: RoleDto[]) => {
-      this.rolesList = response;
-      this.totalElements = response.length;
-    });
+    this.adminDashboardService
+      .getAllRoles()
+      .subscribe((response: RoleDto[]) => {
+        this.rolesList = response;
+        this.totalElements = response.length;
+      });
   }
 
   onRowSelect(event: any) {
@@ -85,17 +131,21 @@ export class AdminRolesPageComponent {
   guardarRol() {
     if (this.modalEditRoleId) {
       this.roleForm.value.id = this.modalEditRoleId;
-      this.adminDashboardService.updateRole(this.roleForm.value).subscribe(() => {
-        this.onLazyLoad({});
-        this.deseleccionarRol();
-        this.modalEditVisible = false;
-      });
+      this.adminDashboardService
+        .updateRole(this.roleForm.value)
+        .subscribe(() => {
+          this.onLazyLoad({});
+          this.deseleccionarRol();
+          this.modalEditVisible = false;
+        });
     } else {
-      this.adminDashboardService.createRole(this.roleForm.value).subscribe(() => {
-        this.onLazyLoad({});
-        this.deseleccionarRol();
-        this.modalEditVisible = false;
-      });
+      this.adminDashboardService
+        .createRole(this.roleForm.value)
+        .subscribe(() => {
+          this.onLazyLoad({});
+          this.deseleccionarRol();
+          this.modalEditVisible = false;
+        });
     }
   }
 
@@ -104,19 +154,21 @@ export class AdminRolesPageComponent {
       target: event.target as EventTarget,
       acceptButtonProps: {
         label: 'Sí',
-        severity: 'danger'
+        severity: 'danger',
       },
       rejectButtonProps: {
         label: 'No',
-        severity: 'secondary'
+        severity: 'secondary',
       },
       accept: () => {
-        this.adminDashboardService.deleteRole(this.modalEditRoleId).subscribe(() => {
-          this.onLazyLoad({});
-          this.deseleccionarRol();
-          this.modalEditVisible = false;
-        });
-      }
+        this.adminDashboardService
+          .deleteRole(this.modalEditRoleId)
+          .subscribe(() => {
+            this.onLazyLoad({});
+            this.deseleccionarRol();
+            this.modalEditVisible = false;
+          });
+      },
     });
   }
 }

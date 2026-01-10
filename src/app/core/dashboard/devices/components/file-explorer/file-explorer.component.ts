@@ -84,7 +84,7 @@ export class FileExplorerComponent {
     { label: 'List', value: 'list', icon: 'bootstrapList' },
     { label: 'Grid', value: 'grid', icon: 'bootstrapGrid', disabled: true },
   ];
-  value: "list" | "grid" = 'list';
+  value: 'list' | 'grid' = 'list';
 
   constructor(private deviceService: DevicesService) {}
 
@@ -98,7 +98,10 @@ export class FileExplorerComponent {
   }
 
   buildFullPath() {
-    this.fullPath = this.items.map((item) => item['path']).join('/').replace(/\/\//g, '/');
+    this.fullPath = this.items
+      .map((item) => item['path'])
+      .join('/')
+      .replace(/\/\//g, '/');
   }
 
   openFolder(path: string) {
@@ -126,25 +129,25 @@ export class FileExplorerComponent {
       .split('/')
       .filter((item) => item !== '')
       .map((item, index) => {
-          return {
-            label: item,
-            path: item,
-            command: () => {
-              this.navigateTo(index + 2);
-            },
-          };
+        return {
+          label: item,
+          path: item,
+          command: () => {
+            this.navigateTo(index + 2);
+          },
+        };
       });
 
-      if (this.items[0]['path'] !== '/') {
-        this.items.unshift({
-          label: '/',
-          path: '/',
-          command: () => {
-            this.navigateTo(1);
-          },
-        });
-      }
-      console.log(this.items);
+    if (this.items[0]['path'] !== '/') {
+      this.items.unshift({
+        label: '/',
+        path: '/',
+        command: () => {
+          this.navigateTo(1);
+        },
+      });
+    }
+    console.log(this.items);
     this.onLazyLoad();
   }
 }

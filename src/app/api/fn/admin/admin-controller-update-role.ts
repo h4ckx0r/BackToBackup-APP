@@ -12,24 +12,33 @@ import { RoleDto } from '../../models/role-dto';
 
 export interface AdminControllerUpdateRole$Params {
   id: string;
-      body: RoleDto
+  body: RoleDto;
 }
 
-export function adminControllerUpdateRole(http: HttpClient, rootUrl: string, params: AdminControllerUpdateRole$Params, context?: HttpContext): Observable<StrictHttpResponse<boolean>> {
+export function adminControllerUpdateRole(
+  http: HttpClient,
+  rootUrl: string,
+  params: AdminControllerUpdateRole$Params,
+  context?: HttpContext,
+): Observable<StrictHttpResponse<boolean>> {
   const rb = new RequestBuilder(rootUrl, adminControllerUpdateRole.PATH, 'put');
   if (params) {
     rb.path('id', params.id, {});
     rb.body(params.body, 'application/json');
   }
 
-  return http.request(
-    rb.build({ responseType: 'json', accept: 'application/json', context })
-  ).pipe(
-    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-    map((r: HttpResponse<any>) => {
-      return (r as HttpResponse<any>).clone({ body: String((r as HttpResponse<any>).body) === 'true' }) as StrictHttpResponse<boolean>;
-    })
-  );
+  return http
+    .request(
+      rb.build({ responseType: 'json', accept: 'application/json', context }),
+    )
+    .pipe(
+      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return (r as HttpResponse<any>).clone({
+          body: String((r as HttpResponse<any>).body) === 'true',
+        }) as StrictHttpResponse<boolean>;
+      }),
+    );
 }
 
 adminControllerUpdateRole.PATH = '/api/admin/roles/{id}';

@@ -12,23 +12,30 @@ import { CreateUserDto } from '../../models/create-user-dto';
 import { UserDto } from '../../models/user-dto';
 
 export interface AuthControllerRegister$Params {
-      body: CreateUserDto
+  body: CreateUserDto;
 }
 
-export function authControllerRegister(http: HttpClient, rootUrl: string, params: AuthControllerRegister$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
+export function authControllerRegister(
+  http: HttpClient,
+  rootUrl: string,
+  params: AuthControllerRegister$Params,
+  context?: HttpContext,
+): Observable<StrictHttpResponse<UserDto>> {
   const rb = new RequestBuilder(rootUrl, authControllerRegister.PATH, 'post');
   if (params) {
     rb.body(params.body, 'application/json');
   }
 
-  return http.request(
-    rb.build({ responseType: 'json', accept: 'application/json', context })
-  ).pipe(
-    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-    map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<UserDto>;
-    })
-  );
+  return http
+    .request(
+      rb.build({ responseType: 'json', accept: 'application/json', context }),
+    )
+    .pipe(
+      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<UserDto>;
+      }),
+    );
 }
 
 authControllerRegister.PATH = '/api/auth/register';

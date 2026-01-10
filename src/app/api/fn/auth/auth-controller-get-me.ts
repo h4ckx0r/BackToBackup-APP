@@ -10,22 +10,28 @@ import { RequestBuilder } from '../../request-builder';
 
 import { UserDto } from '../../models/user-dto';
 
-export interface AuthControllerGetMe$Params {
-}
+export interface AuthControllerGetMe$Params {}
 
-export function authControllerGetMe(http: HttpClient, rootUrl: string, params?: AuthControllerGetMe$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
+export function authControllerGetMe(
+  http: HttpClient,
+  rootUrl: string,
+  params?: AuthControllerGetMe$Params,
+  context?: HttpContext,
+): Observable<StrictHttpResponse<UserDto>> {
   const rb = new RequestBuilder(rootUrl, authControllerGetMe.PATH, 'get');
   if (params) {
   }
 
-  return http.request(
-    rb.build({ responseType: 'json', accept: 'application/json', context })
-  ).pipe(
-    filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
-    map((r: HttpResponse<any>) => {
-      return r as StrictHttpResponse<UserDto>;
-    })
-  );
+  return http
+    .request(
+      rb.build({ responseType: 'json', accept: 'application/json', context }),
+    )
+    .pipe(
+      filter((r: any): r is HttpResponse<any> => r instanceof HttpResponse),
+      map((r: HttpResponse<any>) => {
+        return r as StrictHttpResponse<UserDto>;
+      }),
+    );
 }
 
 authControllerGetMe.PATH = '/api/auth/me';

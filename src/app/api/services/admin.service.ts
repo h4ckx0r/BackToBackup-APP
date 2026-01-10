@@ -46,7 +46,10 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerGetAllUsers$Response(params: AdminControllerGetAllUsers$Params, context?: HttpContext): Observable<StrictHttpResponse<UserPageResponseDto>> {
+  adminControllerGetAllUsers$Response(
+    params: AdminControllerGetAllUsers$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<UserPageResponseDto>> {
     return adminControllerGetAllUsers(this.http, this.rootUrl, params, context);
   }
 
@@ -56,9 +59,15 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerGetAllUsers(params: AdminControllerGetAllUsers$Params, context?: HttpContext): Observable<UserPageResponseDto> {
+  adminControllerGetAllUsers(
+    params: AdminControllerGetAllUsers$Params,
+    context?: HttpContext,
+  ): Observable<UserPageResponseDto> {
     return this.adminControllerGetAllUsers$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserPageResponseDto>): UserPageResponseDto => r.body)
+      map(
+        (r: StrictHttpResponse<UserPageResponseDto>): UserPageResponseDto =>
+          r.body,
+      ),
     );
   }
 
@@ -71,7 +80,10 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerCreateUser$Response(params: AdminControllerCreateUser$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
+  adminControllerCreateUser$Response(
+    params: AdminControllerCreateUser$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<UserDto>> {
     return adminControllerCreateUser(this.http, this.rootUrl, params, context);
   }
 
@@ -81,9 +93,12 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerCreateUser(params: AdminControllerCreateUser$Params, context?: HttpContext): Observable<UserDto> {
+  adminControllerCreateUser(
+    params: AdminControllerCreateUser$Params,
+    context?: HttpContext,
+  ): Observable<UserDto> {
     return this.adminControllerCreateUser$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserDto>): UserDto => r.body)
+      map((r: StrictHttpResponse<UserDto>): UserDto => r.body),
     );
   }
 
@@ -96,7 +111,10 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerUpdateUser$Response(params: AdminControllerUpdateUser$Params, context?: HttpContext): Observable<StrictHttpResponse<UserDto>> {
+  adminControllerUpdateUser$Response(
+    params: AdminControllerUpdateUser$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<UserDto>> {
     return adminControllerUpdateUser(this.http, this.rootUrl, params, context);
   }
 
@@ -106,9 +124,12 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerUpdateUser(params: AdminControllerUpdateUser$Params, context?: HttpContext): Observable<UserDto> {
+  adminControllerUpdateUser(
+    params: AdminControllerUpdateUser$Params,
+    context?: HttpContext,
+  ): Observable<UserDto> {
     return this.adminControllerUpdateUser$Response(params, context).pipe(
-      map((r: StrictHttpResponse<UserDto>): UserDto => r.body)
+      map((r: StrictHttpResponse<UserDto>): UserDto => r.body),
     );
   }
 
@@ -121,7 +142,10 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerDeleteUser$Response(params: AdminControllerDeleteUser$Params, context?: HttpContext): Observable<StrictHttpResponse<boolean>> {
+  adminControllerDeleteUser$Response(
+    params: AdminControllerDeleteUser$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<boolean>> {
     return adminControllerDeleteUser(this.http, this.rootUrl, params, context);
   }
 
@@ -131,9 +155,12 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerDeleteUser(params: AdminControllerDeleteUser$Params, context?: HttpContext): Observable<boolean> {
+  adminControllerDeleteUser(
+    params: AdminControllerDeleteUser$Params,
+    context?: HttpContext,
+  ): Observable<boolean> {
     return this.adminControllerDeleteUser$Response(params, context).pipe(
-      map((r: StrictHttpResponse<boolean>): boolean => r.body)
+      map((r: StrictHttpResponse<boolean>): boolean => r.body),
     );
   }
 
@@ -146,7 +173,10 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerGetAllRoles$Response(params?: AdminControllerGetAllRoles$Params, context?: HttpContext): Observable<StrictHttpResponse<Array<RoleDto>>> {
+  adminControllerGetAllRoles$Response(
+    params?: AdminControllerGetAllRoles$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<Array<RoleDto>>> {
     return adminControllerGetAllRoles(this.http, this.rootUrl, params, context);
   }
 
@@ -156,9 +186,12 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerGetAllRoles(params?: AdminControllerGetAllRoles$Params, context?: HttpContext): Observable<Array<RoleDto>> {
+  adminControllerGetAllRoles(
+    params?: AdminControllerGetAllRoles$Params,
+    context?: HttpContext,
+  ): Observable<Array<RoleDto>> {
     return this.adminControllerGetAllRoles$Response(params, context).pipe(
-      map((r: StrictHttpResponse<Array<RoleDto>>): Array<RoleDto> => r.body)
+      map((r: StrictHttpResponse<Array<RoleDto>>): Array<RoleDto> => r.body),
     );
   }
 
@@ -171,7 +204,10 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerCreateRole$Response(params: AdminControllerCreateRole$Params, context?: HttpContext): Observable<StrictHttpResponse<RoleDto>> {
+  adminControllerCreateRole$Response(
+    params: AdminControllerCreateRole$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<RoleDto>> {
     return adminControllerCreateRole(this.http, this.rootUrl, params, context);
   }
 
@@ -181,9 +217,12 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerCreateRole(params: AdminControllerCreateRole$Params, context?: HttpContext): Observable<RoleDto> {
+  adminControllerCreateRole(
+    params: AdminControllerCreateRole$Params,
+    context?: HttpContext,
+  ): Observable<RoleDto> {
     return this.adminControllerCreateRole$Response(params, context).pipe(
-      map((r: StrictHttpResponse<RoleDto>): RoleDto => r.body)
+      map((r: StrictHttpResponse<RoleDto>): RoleDto => r.body),
     );
   }
 
@@ -196,7 +235,10 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerUpdateRole$Response(params: AdminControllerUpdateRole$Params, context?: HttpContext): Observable<StrictHttpResponse<boolean>> {
+  adminControllerUpdateRole$Response(
+    params: AdminControllerUpdateRole$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<boolean>> {
     return adminControllerUpdateRole(this.http, this.rootUrl, params, context);
   }
 
@@ -206,9 +248,12 @@ export class AdminService extends BaseService {
    *
    * This method sends `application/json` and handles request body of type `application/json`.
    */
-  adminControllerUpdateRole(params: AdminControllerUpdateRole$Params, context?: HttpContext): Observable<boolean> {
+  adminControllerUpdateRole(
+    params: AdminControllerUpdateRole$Params,
+    context?: HttpContext,
+  ): Observable<boolean> {
     return this.adminControllerUpdateRole$Response(params, context).pipe(
-      map((r: StrictHttpResponse<boolean>): boolean => r.body)
+      map((r: StrictHttpResponse<boolean>): boolean => r.body),
     );
   }
 
@@ -221,7 +266,10 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerDeleteRole$Response(params: AdminControllerDeleteRole$Params, context?: HttpContext): Observable<StrictHttpResponse<boolean>> {
+  adminControllerDeleteRole$Response(
+    params: AdminControllerDeleteRole$Params,
+    context?: HttpContext,
+  ): Observable<StrictHttpResponse<boolean>> {
     return adminControllerDeleteRole(this.http, this.rootUrl, params, context);
   }
 
@@ -231,10 +279,12 @@ export class AdminService extends BaseService {
    *
    * This method doesn't expect any request body.
    */
-  adminControllerDeleteRole(params: AdminControllerDeleteRole$Params, context?: HttpContext): Observable<boolean> {
+  adminControllerDeleteRole(
+    params: AdminControllerDeleteRole$Params,
+    context?: HttpContext,
+  ): Observable<boolean> {
     return this.adminControllerDeleteRole$Response(params, context).pipe(
-      map((r: StrictHttpResponse<boolean>): boolean => r.body)
+      map((r: StrictHttpResponse<boolean>): boolean => r.body),
     );
   }
-
 }
