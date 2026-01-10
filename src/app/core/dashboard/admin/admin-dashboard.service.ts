@@ -1,14 +1,18 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { AdminService } from '../../../api/services/admin.service';
 import { AdminControllerGetAllUsers$Params } from '../../../api/fn/admin/admin-controller-get-all-users';
-import { NewRoleDto, RoleDto, UserDto, CreateUserWithRolesDto } from '../../../api/models';
+import {
+  NewRoleDto,
+  RoleDto,
+  UserDto,
+  CreateUserWithRolesDto,
+} from '../../../api/models';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AdminDashboardService {
-
-  constructor(private apiAdmin: AdminService) { }
+  private readonly apiAdmin = inject(AdminService);
 
   getAllUsers(options: AdminControllerGetAllUsers$Params) {
     return this.apiAdmin.adminControllerGetAllUsers(options);
@@ -20,23 +24,22 @@ export class AdminDashboardService {
 
   deleteUser(id: string) {
     return this.apiAdmin.adminControllerDeleteUser({
-      id: id
+      id: id,
     });
   }
 
   createUser(user: CreateUserWithRolesDto) {
     return this.apiAdmin.adminControllerCreateUser({
-      body: user
+      body: user,
     });
   }
 
   updateUser(user: UserDto) {
     return this.apiAdmin.adminControllerUpdateUser({
       id: user.id,
-      body: user
+      body: user,
     });
   }
-
 
   createRole(role: NewRoleDto) {
     if (!role.adminUsers) {
@@ -49,20 +52,20 @@ export class AdminDashboardService {
       role.adminSystem = [];
     }
     return this.apiAdmin.adminControllerCreateRole({
-      body: role
+      body: role,
     });
   }
 
   updateRole(role: RoleDto) {
     return this.apiAdmin.adminControllerUpdateRole({
       id: role.id,
-      body: role
+      body: role,
     });
   }
 
   deleteRole(id: string) {
     return this.apiAdmin.adminControllerDeleteRole({
-      id: id
+      id: id,
     });
   }
 }

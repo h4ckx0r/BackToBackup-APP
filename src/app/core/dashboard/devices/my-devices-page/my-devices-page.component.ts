@@ -1,6 +1,11 @@
-
-import { Component } from '@angular/core';
-import { FormsModule, FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import {
+  FormsModule,
+  FormGroup,
+  FormControl,
+  Validators,
+  ReactiveFormsModule,
+} from '@angular/forms';
 import { NavbarComponent } from '../../../../shared/navbar/navbar.component';
 import { TableModule } from 'primeng/table';
 import { ButtonModule } from 'primeng/button';
@@ -10,13 +15,19 @@ import { InputTextModule } from 'primeng/inputtext';
 import { ListboxModule } from 'primeng/listbox';
 import { DividerModule } from 'primeng/divider';
 import { MessageModule } from 'primeng/message';
-import { bootstrapCpu, bootstrapWindowPlus, bootstrapXLg, bootstrapThreeDots, bootstrapFolder, bootstrapArrowLeft } from '@ng-icons/bootstrap-icons';
+import {
+  bootstrapCpu,
+  bootstrapWindowPlus,
+  bootstrapXLg,
+  bootstrapThreeDots,
+  bootstrapFolder,
+  bootstrapArrowLeft,
+} from '@ng-icons/bootstrap-icons';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { DeviceDto, NewDeviceDto } from '../../../../api/models';
 import { DevicesService } from '../devices.service';
 import { CardModule } from 'primeng/card';
-import { FileExplorerComponent } from "../components/file-explorer/file-explorer.component";
-
+import { FileExplorerComponent } from '../components/file-explorer/file-explorer.component';
 
 @Component({
   selector: 'app-my-devices-page',
@@ -34,13 +45,24 @@ import { FileExplorerComponent } from "../components/file-explorer/file-explorer
     MessageModule,
     NgIcon,
     CardModule,
-    FileExplorerComponent
-],
-  providers: [provideIcons({ bootstrapWindowPlus, bootstrapCpu, bootstrapXLg, bootstrapThreeDots, bootstrapFolder, bootstrapArrowLeft })],
+    FileExplorerComponent,
+  ],
+  providers: [
+    provideIcons({
+      bootstrapWindowPlus,
+      bootstrapCpu,
+      bootstrapXLg,
+      bootstrapThreeDots,
+      bootstrapFolder,
+      bootstrapArrowLeft,
+    }),
+  ],
   templateUrl: './my-devices-page.component.html',
-  styleUrl: './my-devices-page.component.css'
+  styleUrl: './my-devices-page.component.css',
 })
-export class MyDevicesPageComponent {
+export class MyDevicesPageComponent implements OnInit {
+  private readonly devicesService = inject(DevicesService);
+
   devices: DeviceDto[] = [];
   selectedDevice: DeviceDto | null = null;
   newDeviceForm = new FormGroup({
@@ -49,8 +71,6 @@ export class MyDevicesPageComponent {
   showTokenDialog = false;
   explorerOpen = false;
   registerTokenDialog: string | null = null;
-
-  constructor(private devicesService: DevicesService) {}
 
   ngOnInit(): void {
     this.loadDevices();
@@ -64,44 +84,20 @@ export class MyDevicesPageComponent {
   }
 
   addDevice() {
-    this.devicesService.addDevice(this.newDeviceForm.value as NewDeviceDto).subscribe((token: string) => {
-      console.log(token);
-      this.loadDevices();
-      this.showAddDialog = false;
-      this.registerTokenDialog = token;
-      this.showTokenDialog = true;
-    });
+    this.devicesService
+      .addDevice(this.newDeviceForm.value as NewDeviceDto)
+      .subscribe((token: string) => {
+        console.log(token);
+        this.loadDevices();
+        this.showAddDialog = false;
+        this.registerTokenDialog = token;
+        this.showTokenDialog = true;
+      });
   }
 
   openExplorer() {
     this.explorerOpen = true;
   }
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
   showAddDialog = false;
   newDevice: Partial<DeviceDto> = {};
@@ -110,7 +106,8 @@ export class MyDevicesPageComponent {
     this.newDevice = {};
     this.showAddDialog = true;
   }
-/* 
+
+  /*
   addDevice(): void {
     if (this.newDevice.name && this.newDevice.type) {
       const nextId =

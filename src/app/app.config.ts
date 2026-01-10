@@ -1,4 +1,8 @@
-import { ApplicationConfig, importProvidersFrom, provideZoneChangeDetection } from '@angular/core';
+import {
+  ApplicationConfig,
+  importProvidersFrom,
+  provideZoneChangeDetection,
+} from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { providePrimeNG } from 'primeng/config';
 import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
@@ -20,18 +24,18 @@ export const appConfig: ApplicationConfig = {
           darkModeSelector: false, // TODO: Crear tema oscuro
           cssLayer: {
             name: 'primeng',
-            order: 'theme, base, primeng'
-          }
-        }
+            order: 'theme, base, primeng',
+          },
+        },
       },
-      ripple: true
+      ripple: true,
     }),
     provideAnimationsAsync(),
-    provideHttpClient(withInterceptors([
-      tokenInterceptor
-    ])),
-    importProvidersFrom(ApiModule.forRoot({
-      rootUrl: 'http://localhost:3000'
-    }))
-  ]
+    provideHttpClient(withInterceptors([tokenInterceptor])),
+    importProvidersFrom(
+      ApiModule.forRoot({
+        rootUrl: 'http://localhost:3000',
+      }),
+    ),
+  ],
 };

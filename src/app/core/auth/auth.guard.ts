@@ -29,7 +29,7 @@ export const authGuard: CanActivateFn = (route, state) => {
       catchError(() => {
         // En caso de error al obtener datos, también permitir acceso al login o register
         return of(true);
-      })
+      }),
     );
   }
 
@@ -52,6 +52,6 @@ export const authGuard: CanActivateFn = (route, state) => {
     catchError(() => {
       // En caso de error al obtener datos, redirigir al login
       return of(router.createUrlTree(['/login']));
-    })
+    }),
   );
 };

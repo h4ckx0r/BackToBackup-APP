@@ -1,9 +1,7 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, inject } from '@angular/core';
 import { DataViewModule } from 'primeng/dataview';
-import { DeviceDto } from '../../../../../api/models';
-import { LazyLoadEvent } from 'primeng/api';
+import { DeviceDto, FileDto } from '../../../../../api/models';
 import { DevicesService } from '../../devices.service';
-import { FileDto } from '../../../../../api/models';
 import { CardModule } from 'primeng/card';
 import { BadgeModule } from 'primeng/badge';
 import { ButtonModule } from 'primeng/button';
@@ -67,6 +65,8 @@ import { SelectButtonModule } from 'primeng/selectbutton';
   styleUrl: './file-explorer.component.css',
 })
 export class FileExplorerComponent {
+  private readonly deviceService = inject(DevicesService);
+
   @Input() device: DeviceDto | null = null;
   files: FileDto[] = [];
   items: MenuItem[] = [
@@ -78,17 +78,15 @@ export class FileExplorerComponent {
       },
     },
   ];
-  fullPath: string = '';
-  editBreadcrumb: boolean = false;
-  displayOptions: any[] = [
+  fullPath = '';
+  editBreadcrumb = false;
+  displayOptions: MenuItem[] = [
     { label: 'List', value: 'list', icon: 'bootstrapList' },
     { label: 'Grid', value: 'grid', icon: 'bootstrapGrid', disabled: true },
   ];
-  value: "list" | "grid" = 'list';
+  value: 'list' | 'grid' = 'list';
 
-  constructor(private deviceService: DevicesService) {}
-
-  onLazyLoad(event?: LazyLoadEvent) {
+  onLazyLoad() {
     this.buildFullPath();
     this.deviceService
       .getFiles(this.device?.id || '', this.fullPath)
@@ -98,7 +96,10 @@ export class FileExplorerComponent {
   }
 
   buildFullPath() {
-    this.fullPath = this.items.map((item) => item['path']).join('/').replace(/\/\//g, '/');
+    this.fullPath = this.items
+      .map((item) => item['path'])
+      .join('/')
+      .replaceAll('//', '/');
   }
 
   openFolder(path: string) {
@@ -126,25 +127,25 @@ export class FileExplorerComponent {
       .split('/')
       .filter((item) => item !== '')
       .map((item, index) => {
-          return {
-            label: item,
-            path: item,
-            command: () => {
-              this.navigateTo(index + 2);
-            },
-          };
+        return {
+          label: item,
+          path: item,
+          command: () => {
+            this.navigateTo(index + 2);
+          },
+        };
       });
 
-      if (this.items[0]['path'] !== '/') {
-        this.items.unshift({
-          label: '/',
-          path: '/',
-          command: () => {
-            this.navigateTo(1);
-          },
-        });
-      }
-      console.log(this.items);
+    if (this.items[0]['path'] !== '/') {
+      this.items.unshift({
+        label: '/',
+        path: '/',
+        command: () => {
+          this.navigateTo(1);
+        },
+      });
+    }
+    console.log(this.items);
     this.onLazyLoad();
   }
 }

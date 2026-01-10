@@ -1,31 +1,28 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DeviceDto, FileDto, NewDeviceDto } from '../../../api/models';
 import { DeviceService } from '../../../api/services/device.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DevicesService {
+  private apiDevice = inject(DeviceService);
 
-  constructor(private apiDevice: DeviceService) {
-
-   }
-
-   getDevices(): Observable<DeviceDto[]> {
+  getDevices(): Observable<DeviceDto[]> {
     return this.apiDevice.deviceControllerGetMyDevices();
-   }
+  }
 
-   addDevice(device: NewDeviceDto): Observable<string> {
+  addDevice(device: NewDeviceDto): Observable<string> {
     return this.apiDevice.deviceControllerAddNewDevice({
-      body: device
+      body: device,
     });
-   }
+  }
 
-   getFiles(deviceId: string, path?: string): Observable<FileDto[]> {
+  getFiles(deviceId: string, path?: string): Observable<FileDto[]> {
     return this.apiDevice.deviceControllerGetListOfFiles({
       deviceId: deviceId,
-      path: path
+      path: path,
     });
-   }
+  }
 }

@@ -6,8 +6,6 @@ import { NavbarComponent } from '../../../shared/navbar/navbar.component';
   imports: [NavbarComponent],
   providers: [],
   templateUrl: './home-page.component.html',
-  styleUrl: './home-page.component.css'
+  styleUrl: './home-page.component.css',
 })
-export class HomePageComponent {
-
-}
+export class HomePageComponent {}

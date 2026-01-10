@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { AvatarModule } from 'primeng/avatar';
 import { provideIcons } from '@ng-icons/core';
 import {
@@ -18,6 +18,7 @@ import { RouterLink } from '@angular/router';
 import { MenuModule } from 'primeng/menu';
 import { AuthSessionService } from '../../core/auth/auth-session.service';
 import { ButtonModule } from 'primeng/button';
+import { Ripple } from 'primeng/ripple';
 
 @Component({
   selector: 'app-navbar',
@@ -29,6 +30,7 @@ import { ButtonModule } from 'primeng/button';
     MenuModule,
     AvatarModule,
     ButtonModule,
+    Ripple,
   ],
   providers: [
     provideIcons({
@@ -44,7 +46,7 @@ import { ButtonModule } from 'primeng/button';
   templateUrl: './navbar.component.html',
   styleUrl: './navbar.component.css',
 })
-export class NavbarComponent {
+export class NavbarComponent implements OnInit {
   private readonly authSessionService = inject(AuthSessionService);
   items: MenuItem[] = [
     {
@@ -99,8 +101,8 @@ export class NavbarComponent {
   }
 
   getAdminMenu() {
-    let adminMenu = this.items.filter(
-      (item) => item.label === 'Administración'
+    const adminMenu = this.items.filter(
+      (item) => item.label === 'Administración',
     )[0];
 
     if (adminMenu) return adminMenu.items;
@@ -111,8 +113,7 @@ export class NavbarComponent {
       items: [],
     });
 
-    return this.items.filter(
-      (item) => item.label === 'Administración'
-    )[0].items;
+    return this.items.filter((item) => item.label === 'Administración')[0]
+      .items;
   }
 }

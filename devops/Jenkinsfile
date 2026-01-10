@@ -1,0 +1,29 @@
+pipeline {
+  agent {
+    docker {
+      image 'node:25-bookworm'
+      args '-u root:root'
+    }
+  }
+
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+  }
+
+  environment {
+    CI = 'true'
+  }
+
+  stages {
+    stage('Checkout') { steps { checkout scm } }
+
+    stage('Install') { steps { sh 'npm ci' } }
+
+    stage('Format check') { steps { sh 'npm run format:check' } }
+
+    stage('Lint') { steps { sh 'npm run lint' } }
+
+    stage('Build') { steps { sh 'npm run build' } }
+  }
+}
