@@ -40,7 +40,7 @@ import { DividerModule } from 'primeng/divider';
   styleUrl: './register-page.component.css',
 })
 export class RegisterPageComponent {
-  showPassword: boolean = false;
+  showPassword = false;
 
   registerForm: FormGroup = new FormGroup({
     firstName: new FormControl('', Validators.required),

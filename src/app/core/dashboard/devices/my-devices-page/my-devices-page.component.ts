@@ -1,4 +1,4 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {
   FormsModule,
   FormGroup,
@@ -61,6 +61,8 @@ import {FileExplorerComponent} from '../components/file-explorer/file-explorer.c
   styleUrl: './my-devices-page.component.css',
 })
 export class MyDevicesPageComponent implements OnInit {
+  private readonly devicesService = inject(DevicesService);
+
   devices: DeviceDto[] = [];
   selectedDevice: DeviceDto | null = null;
   newDeviceForm = new FormGroup({
@@ -69,9 +71,6 @@ export class MyDevicesPageComponent implements OnInit {
   showTokenDialog = false;
   explorerOpen = false;
   registerTokenDialog: string | null = null;
-
-  constructor(private readonly devicesService: DevicesService) {
-  }
 
   ngOnInit(): void {
     this.loadDevices();

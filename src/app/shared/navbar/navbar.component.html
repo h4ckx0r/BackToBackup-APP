@@ -28,6 +28,7 @@
       styleClass="p-1"
       [text]="true"
       (click)="profileMenu.toggle($event)"
+      (keydown.enter)="profileMenu.toggle($event)"
     >
       <p-avatar size="large" shape="circle">
         <ng-icon name="bootstrapPersonFill" class="text-2xl"></ng-icon>
@@ -41,7 +42,9 @@
     <a
       pRipple
       class="flex items-center p-menu-item-link"
+      tabindex="0"
       (click)="(item.command)"
+      (keydown.enter)="(item.command)"
     >
       @if (item.icon) {
         <ng-icon [name]="item.icon" class="text-xl p-menu-item-icon"></ng-icon>

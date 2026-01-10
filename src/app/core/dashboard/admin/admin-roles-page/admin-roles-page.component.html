@@ -19,7 +19,7 @@
       "
       [showGridlines]="true"
       [lazy]="true"
-      (onLazyLoad)="onLazyLoad($event)"
+      (onLazyLoad)="onLazyLoad()"
       (onRowSelect)="onRowSelect($event)"
       [(selection)]="selectedRole"
       [metaKeySelection]="false"
@@ -89,13 +89,14 @@
   [dismissableMask]="true"
   resizable="false"
   blockScroll="true"
-  (onHide)="deseleccionarRol()"
+  (onHide)="unSelectRol()"
 >
   <ng-template #content styleClass="overflow-y-visible">
     <form class="flex flex-col gap-2 overflow-y-visible" [formGroup]="roleForm">
       <div>
-        <label>Nombre</label>
+        <label for="nombre_rol">Nombre</label>
         <input
+          id="nombre_rol"
           type="text"
           pInputText
           class="w-full"
@@ -104,8 +105,9 @@
         />
       </div>
       <div>
-        <label>Permisos sobre usuarios</label>
+        <label for="multiselect_users">Permisos sobre usuarios</label>
         <p-multiselect
+          inputId="multiselect_users"
           [options]="tiposPermisos"
           formControlName="adminUsers"
           placeholder="Sin permisos"
@@ -127,8 +129,9 @@
         </p-multiselect>
       </div>
       <div>
-        <label>Permisos sobre roles</label>
+        <label for="multiselect_roles">Permisos sobre roles</label>
         <p-multiselect
+          inputId="multiselect_roles"
           [options]="tiposPermisos"
           formControlName="adminRoles"
           placeholder="Sin permisos"
@@ -150,8 +153,9 @@
         </p-multiselect>
       </div>
       <div>
-        <label>Permisos sobre sistema</label>
+        <label for="multiselect_system">Permisos sobre sistema</label>
         <p-multiselect
+          inputId="multiselect_system"
           [options]="tiposPermisos"
           formControlName="adminSystem"
           placeholder="Sin permisos"

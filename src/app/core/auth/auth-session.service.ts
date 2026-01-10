@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable, of, tap, catchError, map } from 'rxjs';
 import { Router } from '@angular/router';
 
@@ -16,13 +16,11 @@ import { AuthControllerRegister$Params } from '../../api/fn/auth/auth-controller
  */
 @Injectable({ providedIn: 'root' })
 export class AuthSessionService {
+  private apiAuth = inject(AuthService);
+  private router = inject(Router);
+
   isAuth: boolean | null =
     sessionStorage.getItem('isAuth') === 'true' ? true : null;
-
-  constructor(
-    private apiAuth: AuthService, // endpoints /login y /refresh
-    private router: Router,
-  ) {}
 
   /** Comprueba/renueva la sesión al iniciar la app */
   bootstrap(): Observable<boolean> {

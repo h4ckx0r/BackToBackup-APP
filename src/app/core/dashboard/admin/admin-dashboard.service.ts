@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { AdminService } from '../../../api/services/admin.service';
 import { AdminControllerGetAllUsers$Params } from '../../../api/fn/admin/admin-controller-get-all-users';
 import {
@@ -12,7 +12,8 @@ import {
   providedIn: 'root',
 })
 export class AdminDashboardService {
-  constructor(private readonly apiAdmin: AdminService) {}
+  private readonly apiAdmin = inject(AdminService);
+
 
   getAllUsers(options: AdminControllerGetAllUsers$Params) {
     return this.apiAdmin.adminControllerGetAllUsers(options);

@@ -1,8 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { NavbarComponent } from '../../../../shared/navbar/navbar.component';
-import { NgIcon } from '@ng-icons/core';
-import { TableLazyLoadEvent, TableModule } from 'primeng/table';
-import { provideIcons } from '@ng-icons/core';
+import {TableModule, TableRowSelectEvent} from 'primeng/table';
+import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   bootstrapPersonFillDash,
   bootstrapTrashFill,
@@ -63,13 +62,17 @@ import { AuthSessionService } from '../../../auth/auth-session.service';
   styleUrl: './admin-roles-page.component.css',
 })
 export class AdminRolesPageComponent implements OnInit{
-  totalElements: number = 0;
+  private readonly adminDashboardService = inject(AdminDashboardService);
+  private readonly confirmationService = inject(ConfirmationService);
+  private readonly authSessionService = inject(AuthSessionService);
+
+  totalElements = 0;
   rolesList: RoleDto[] = [];
   selectedRole: RoleDto[] = [];
-  puedoModificar: boolean = false;
-  puedoEliminar: boolean = false;
-  modalEditRoleId: string = '';
-  modalEditVisible: boolean = false;
+  puedoModificar = false;
+  puedoEliminar = false;
+  modalEditRoleId = '';
+  modalEditVisible = false;
   tiposPermisos: string[] = ['read', 'write', 'delete'];
 
   roleForm: FormGroup = new FormGroup({
@@ -78,12 +81,6 @@ export class AdminRolesPageComponent implements OnInit{
     adminRoles: new FormControl([]),
     adminSystem: new FormControl([]),
   });
-
-  constructor(
-    private readonly adminDashboardService: AdminDashboardService,
-    private readonly confirmationService: ConfirmationService,
-    private readonly authSessionService: AuthSessionService,
-  ) {}
 
   ngOnInit(): void {
     this.authSessionService.getUserData().subscribe((user: UserDto | null) => {
@@ -101,7 +98,7 @@ export class AdminRolesPageComponent implements OnInit{
       });
   }
 
-  onLazyLoad(event: TableLazyLoadEvent) {
+  onLazyLoad() {
     this.adminDashboardService
       .getAllRoles()
       .subscribe((response: RoleDto[]) => {
@@ -110,13 +107,13 @@ export class AdminRolesPageComponent implements OnInit{
       });
   }
 
-  onRowSelect(event: any) {
+  onRowSelect(event: TableRowSelectEvent) {
     this.modalEditRoleId = event.data.id;
     this.modalEditVisible = true;
     this.roleForm.patchValue(event.data);
   }
 
-  deseleccionarRol() {
+  unSelectRol() {
     this.selectedRole = [];
     this.modalEditRoleId = '';
     this.modalEditVisible = false;
@@ -134,22 +131,22 @@ export class AdminRolesPageComponent implements OnInit{
       this.adminDashboardService
         .updateRole(this.roleForm.value)
         .subscribe(() => {
-          this.onLazyLoad({});
-          this.deseleccionarRol();
+          this.onLazyLoad();
+          this.unSelectRol();
           this.modalEditVisible = false;
         });
     } else {
       this.adminDashboardService
         .createRole(this.roleForm.value)
         .subscribe(() => {
-          this.onLazyLoad({});
-          this.deseleccionarRol();
+          this.onLazyLoad();
+          this.unSelectRol();
           this.modalEditVisible = false;
         });
     }
   }
 
-  confirmEliminar(event: any) {
+  confirmEliminar(event: MouseEvent) {
     this.confirmationService.confirm({
       target: event.target as EventTarget,
       acceptButtonProps: {
@@ -164,8 +161,8 @@ export class AdminRolesPageComponent implements OnInit{
         this.adminDashboardService
           .deleteRole(this.modalEditRoleId)
           .subscribe(() => {
-            this.onLazyLoad({});
-            this.deseleccionarRol();
+            this.onLazyLoad();
+            this.unSelectRol();
             this.modalEditVisible = false;
           });
       },

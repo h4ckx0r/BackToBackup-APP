@@ -1,7 +1,7 @@
-import {Component, OnInit} from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import {NavbarComponent} from '../../../../shared/navbar/navbar.component';
 import {NgIcon} from '@ng-icons/core';
-import {TableLazyLoadEvent, TableModule} from 'primeng/table';
+import {TableLazyLoadEvent, TableModule, TableRowSelectEvent} from 'primeng/table';
 import {provideIcons} from '@ng-icons/core';
 import {
   bootstrapPersonFill,
@@ -63,14 +63,18 @@ import {AuthSessionService} from '../../../auth/auth-session.service';
   styleUrl: './admin-users-page.component.css',
 })
 export class AdminUsersPageComponent implements OnInit {
-  totalElements: number = 0;
+  private readonly adminDashboardService = inject(AdminDashboardService);
+  private readonly confirmationService = inject(ConfirmationService);
+  private readonly authSessionService = inject(AuthSessionService);
+
+  totalElements = 0;
   users: UserDto[] = [];
   selectedUser: UserDto[] = [];
   rolesList: RoleDto[] = [];
-  modalEditUserId: string = '';
-  modalEditVisible: boolean = false;
-  puedoModificar: boolean = false;
-  puedoEliminar: boolean = false;
+  modalEditUserId = '';
+  modalEditVisible = false;
+  puedoModificar = false;
+  puedoEliminar = false;
 
   userForm: FormGroup = new FormGroup({
     firstName: new FormControl('', [Validators.required]),
@@ -78,13 +82,6 @@ export class AdminUsersPageComponent implements OnInit {
     email: new FormControl('', [Validators.required, Validators.email]),
     roles: new FormControl([]),
   });
-
-  constructor(
-    private readonly adminDashboardService: AdminDashboardService,
-    private readonly confirmationService: ConfirmationService,
-    private readonly authSessionService: AuthSessionService,
-  ) {
-  }
 
   ngOnInit(): void {
     this.authSessionService.getUserData().subscribe((user: UserDto | null) => {
@@ -115,7 +112,7 @@ export class AdminUsersPageComponent implements OnInit {
       });
   }
 
-  onRowSelect(event: any) {
+  onRowSelect(event: TableRowSelectEvent) {
     this.modalEditUserId = event.data.id;
     this.userForm.patchValue(event.data);
     this.modalEditVisible = true;

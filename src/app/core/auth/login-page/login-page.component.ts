@@ -41,7 +41,7 @@ export class LoginPageComponent {
       Validators.minLength(6),
     ]),
   });
-  showPassword: boolean = false;
+  showPassword = false;
 
   private readonly authSessionService = inject(AuthSessionService);
   private readonly router = inject(Router);

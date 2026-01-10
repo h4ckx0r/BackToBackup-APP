@@ -98,8 +98,9 @@
       [formGroup]="newDeviceForm"
     >
       <div>
-        <label>Nombre</label>
+        <label for="device-name">Nombre</label>
         <input
+          id="device-name"
           type="text"
           pInputText
           class="w-full"
@@ -143,8 +144,9 @@
   <ng-template #content styleClass="overflow-y-visible">
     <form class="flex flex-col gap-2 overflow-y-visible">
       <div>
-        <label>Token</label>
+        <label for="register-token">Token</label>
         <input
+          id="register-token"
           type="text"
           pInputText
           class="w-full"

@@ -1,5 +1,5 @@
 import { inject } from '@angular/core';
-import { HttpInterceptorFn, HttpErrorResponse } from '@angular/common/http';
+import {HttpInterceptorFn, HttpErrorResponse, HttpRequest, HttpHandlerFn, HttpEvent} from '@angular/common/http';
 import { AuthService } from '../../api/services/auth.service';
 import { AuthSessionService } from './auth-session.service';
 import { Observable, throwError } from 'rxjs';
@@ -35,11 +35,12 @@ export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
 
 // Función para manejar error 401 (Unauthorized)
 function handle401Error(
-  request: any,
-  next: any,
+  request: HttpRequest<unknown>,
+  next: HttpHandlerFn,
   apiAuth: AuthService,
   session: AuthSessionService,
-): Observable<any> {
+): Observable<HttpEvent<unknown>> {
+  console.log(next);
   // Solo intentamos refrescar si no hay un refresh en curso
   if (!isRefreshing) {
     isRefreshing = true;

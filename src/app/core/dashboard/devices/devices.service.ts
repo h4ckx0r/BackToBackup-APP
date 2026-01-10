@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { DeviceDto, FileDto, NewDeviceDto } from '../../../api/models';
 import { DeviceService } from '../../../api/services/device.service';
@@ -7,7 +7,8 @@ import { DeviceService } from '../../../api/services/device.service';
   providedIn: 'root',
 })
 export class DevicesService {
-  constructor(private apiDevice: DeviceService) {}
+  private apiDevice = inject(DeviceService);
+
 
   getDevices(): Observable<DeviceDto[]> {
     return this.apiDevice.deviceControllerGetMyDevices();

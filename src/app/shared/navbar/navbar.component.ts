@@ -18,6 +18,7 @@ import {RouterLink} from '@angular/router';
 import {MenuModule} from 'primeng/menu';
 import {AuthSessionService} from '../../core/auth/auth-session.service';
 import {ButtonModule} from 'primeng/button';
+import {Ripple} from 'primeng/ripple';
 
 @Component({
   selector: 'app-navbar',
@@ -29,6 +30,7 @@ import {ButtonModule} from 'primeng/button';
     MenuModule,
     AvatarModule,
     ButtonModule,
+    Ripple,
   ],
   providers: [
     provideIcons({
@@ -99,7 +101,7 @@ export class NavbarComponent implements OnInit {
   }
 
   getAdminMenu() {
-    let adminMenu = this.items.filter(
+    const adminMenu = this.items.filter(
       (item) => item.label === 'Administración',
     )[0];
 
