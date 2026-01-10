@@ -10,6 +10,7 @@
     "test": "ng test",
     "openapi:generate": "ng-openapi-gen --config ng-openapi-gen.json",
     "format:check": "prettier --check .",
+    "format:write": "prettier --write .",
     "lint": "ng lint",
     "build": "ng build"
   },

@@ -1,8 +1,12 @@
 import { Component, OnInit, inject } from '@angular/core';
-import {NavbarComponent} from '../../../../shared/navbar/navbar.component';
-import {NgIcon} from '@ng-icons/core';
-import {TableLazyLoadEvent, TableModule, TableRowSelectEvent} from 'primeng/table';
-import {provideIcons} from '@ng-icons/core';
+import { NavbarComponent } from '../../../../shared/navbar/navbar.component';
+import { NgIcon } from '@ng-icons/core';
+import {
+  TableLazyLoadEvent,
+  TableModule,
+  TableRowSelectEvent,
+} from 'primeng/table';
+import { provideIcons } from '@ng-icons/core';
 import {
   bootstrapPersonFill,
   bootstrapPersonFillDash,
@@ -13,12 +17,12 @@ import {
   bootstrapPersonPlusFill,
   bootstrapExclamationTriangle,
 } from '@ng-icons/bootstrap-icons';
-import {UserDto, UserPageResponseDto, RoleDto} from '../../../../api/models';
-import {ButtonModule} from 'primeng/button';
-import {AdminDashboardService} from '../admin-dashboard.service';
-import {TagModule} from 'primeng/tag';
-import {DialogModule} from 'primeng/dialog';
-import {InputText} from 'primeng/inputtext';
+import { UserDto, UserPageResponseDto, RoleDto } from '../../../../api/models';
+import { ButtonModule } from 'primeng/button';
+import { AdminDashboardService } from '../admin-dashboard.service';
+import { TagModule } from 'primeng/tag';
+import { DialogModule } from 'primeng/dialog';
+import { InputText } from 'primeng/inputtext';
 import {
   FormControl,
   FormGroup,
@@ -26,10 +30,10 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import {MultiSelectModule} from 'primeng/multiselect';
-import {ConfirmPopupModule} from 'primeng/confirmpopup';
-import {ConfirmationService} from 'primeng/api';
-import {AuthSessionService} from '../../../auth/auth-session.service';
+import { MultiSelectModule } from 'primeng/multiselect';
+import { ConfirmPopupModule } from 'primeng/confirmpopup';
+import { ConfirmationService } from 'primeng/api';
+import { AuthSessionService } from '../../../auth/auth-session.service';
 
 @Component({
   selector: 'app-admin-users-page',

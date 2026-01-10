@@ -6,15 +6,15 @@ import {
   Validators,
   ReactiveFormsModule,
 } from '@angular/forms';
-import {NavbarComponent} from '../../../../shared/navbar/navbar.component';
-import {TableModule} from 'primeng/table';
-import {ButtonModule} from 'primeng/button';
-import {DialogModule} from 'primeng/dialog';
-import {BadgeModule} from 'primeng/badge';
-import {InputTextModule} from 'primeng/inputtext';
-import {ListboxModule} from 'primeng/listbox';
-import {DividerModule} from 'primeng/divider';
-import {MessageModule} from 'primeng/message';
+import { NavbarComponent } from '../../../../shared/navbar/navbar.component';
+import { TableModule } from 'primeng/table';
+import { ButtonModule } from 'primeng/button';
+import { DialogModule } from 'primeng/dialog';
+import { BadgeModule } from 'primeng/badge';
+import { InputTextModule } from 'primeng/inputtext';
+import { ListboxModule } from 'primeng/listbox';
+import { DividerModule } from 'primeng/divider';
+import { MessageModule } from 'primeng/message';
 import {
   bootstrapCpu,
   bootstrapWindowPlus,
@@ -23,11 +23,11 @@ import {
   bootstrapFolder,
   bootstrapArrowLeft,
 } from '@ng-icons/bootstrap-icons';
-import {NgIcon, provideIcons} from '@ng-icons/core';
-import {DeviceDto, NewDeviceDto} from '../../../../api/models';
-import {DevicesService} from '../devices.service';
-import {CardModule} from 'primeng/card';
-import {FileExplorerComponent} from '../components/file-explorer/file-explorer.component';
+import { NgIcon, provideIcons } from '@ng-icons/core';
+import { DeviceDto, NewDeviceDto } from '../../../../api/models';
+import { DevicesService } from '../devices.service';
+import { CardModule } from 'primeng/card';
+import { FileExplorerComponent } from '../components/file-explorer/file-explorer.component';
 
 @Component({
   selector: 'app-my-devices-page',

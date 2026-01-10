@@ -1,5 +1,11 @@
 import { inject } from '@angular/core';
-import {HttpInterceptorFn, HttpErrorResponse, HttpRequest, HttpHandlerFn, HttpEvent} from '@angular/common/http';
+import {
+  HttpInterceptorFn,
+  HttpErrorResponse,
+  HttpRequest,
+  HttpHandlerFn,
+  HttpEvent,
+} from '@angular/common/http';
 import { AuthService } from '../../api/services/auth.service';
 import { AuthSessionService } from './auth-session.service';
 import { Observable, throwError } from 'rxjs';

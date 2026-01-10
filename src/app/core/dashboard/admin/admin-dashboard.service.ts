@@ -14,7 +14,6 @@ import {
 export class AdminDashboardService {
   private readonly apiAdmin = inject(AdminService);
 
-
   getAllUsers(options: AdminControllerGetAllUsers$Params) {
     return this.apiAdmin.adminControllerGetAllUsers(options);
   }

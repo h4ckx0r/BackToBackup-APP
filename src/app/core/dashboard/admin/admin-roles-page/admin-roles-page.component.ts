@@ -1,6 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { NavbarComponent } from '../../../../shared/navbar/navbar.component';
-import {TableModule, TableRowSelectEvent} from 'primeng/table';
+import { TableModule, TableRowSelectEvent } from 'primeng/table';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
   bootstrapPersonFillDash,
@@ -61,7 +61,7 @@ import { AuthSessionService } from '../../../auth/auth-session.service';
   templateUrl: './admin-roles-page.component.html',
   styleUrl: './admin-roles-page.component.css',
 })
-export class AdminRolesPageComponent implements OnInit{
+export class AdminRolesPageComponent implements OnInit {
   private readonly adminDashboardService = inject(AdminDashboardService);
   private readonly confirmationService = inject(ConfirmationService);
   private readonly authSessionService = inject(AuthSessionService);

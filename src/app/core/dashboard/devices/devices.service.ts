@@ -9,7 +9,6 @@ import { DeviceService } from '../../../api/services/device.service';
 export class DevicesService {
   private apiDevice = inject(DeviceService);
 
-
   getDevices(): Observable<DeviceDto[]> {
     return this.apiDevice.deviceControllerGetMyDevices();
   }

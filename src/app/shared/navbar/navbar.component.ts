@@ -1,6 +1,6 @@
-import {Component, inject, OnInit} from '@angular/core';
-import {AvatarModule} from 'primeng/avatar';
-import {provideIcons} from '@ng-icons/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { AvatarModule } from 'primeng/avatar';
+import { provideIcons } from '@ng-icons/core';
 import {
   bootstrapChevronDown,
   bootstrapPersonFill,
@@ -10,15 +10,15 @@ import {
   bootstrapGearWideConnected,
   bootstrapPcDisplay,
 } from '@ng-icons/bootstrap-icons';
-import {NgIcon} from '@ng-icons/core';
-import {MenuItem} from 'primeng/api';
-import {BadgeModule} from 'primeng/badge';
-import {MenubarModule} from 'primeng/menubar';
-import {RouterLink} from '@angular/router';
-import {MenuModule} from 'primeng/menu';
-import {AuthSessionService} from '../../core/auth/auth-session.service';
-import {ButtonModule} from 'primeng/button';
-import {Ripple} from 'primeng/ripple';
+import { NgIcon } from '@ng-icons/core';
+import { MenuItem } from 'primeng/api';
+import { BadgeModule } from 'primeng/badge';
+import { MenubarModule } from 'primeng/menubar';
+import { RouterLink } from '@angular/router';
+import { MenuModule } from 'primeng/menu';
+import { AuthSessionService } from '../../core/auth/auth-session.service';
+import { ButtonModule } from 'primeng/button';
+import { Ripple } from 'primeng/ripple';
 
 @Component({
   selector: 'app-navbar',
