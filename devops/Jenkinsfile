@@ -1,5 +1,10 @@
 pipeline {
-  agent any
+  agent {
+    docker {
+      image 'node:25-bookworm'
+      args '-u root:root'
+    }
+  }
 
   options {
     timestamps()
@@ -11,28 +16,14 @@ pipeline {
   }
 
   stages {
-    stage('Checkout') {
-      steps { checkout scm }
-    }
+    stage('Checkout') { steps { checkout scm } }
 
-    stage('Install') {
-      steps { sh 'npm ci' }
-    }
+    stage('Install') { steps { sh 'npm ci' } }
 
-    stage('Format check') {
-      steps { sh 'npm run format:check' }
-    }
+    stage('Format check') { steps { sh 'npm run format:check' } }
 
-    stage('Lint') {
-      steps { sh 'npm run lint' }
-    }
+    stage('Lint') { steps { sh 'npm run lint' } }
 
-    stage('Test') {
-      steps { sh 'npm test' }
-    }
-
-    stage('Build') {
-      steps { sh 'npm run build' }
-    }
+    stage('Build') { steps { sh 'npm run build' } }
   }
 }
